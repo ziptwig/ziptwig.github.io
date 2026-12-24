@@ -1,0 +1,81 @@
+# ZipTwig
+
+> Self-hosted URL shortener targeting the Shlink 5.2.1 HTTP API. This site documents ZipTwig. Send requests to your own installation.
+
+## Start here
+
+- [Use an AI agent](https://ziptwig.github.io/guide/agents.md): Find machine-readable documentation, choose API or CLI access and install ZipTwig skills from a checkout.
+- [Getting started](https://ziptwig.github.io/guide/getting-started.md): Run ZipTwig locally with SQLite, create a short URL and verify the redirect and visit count.
+- [Shlink compatibility](https://ziptwig.github.io/guide/compatibility.md): Check Shlink 5.2.1 client compatibility, tested operations and intentional differences before switching servers.
+
+## Guides
+
+- [Visit reports and live updates](https://ziptwig.github.io/guide/analytics.md)
+- [Manage short links](https://ziptwig.github.io/guide/links.md)
+- [Migrate from Shlink](https://ziptwig.github.io/guide/migration.md)
+- [Redirect performance](https://ziptwig.github.io/guide/performance.md)
+- [Secure a deployment](https://ziptwig.github.io/guide/security.md)
+- [Troubleshooting](https://ziptwig.github.io/guide/troubleshooting.md)
+
+## Deployment
+
+- [Cloud deployment](https://ziptwig.github.io/deploy/cloud.md)
+- [Configuration](https://ziptwig.github.io/deploy/configuration.md)
+- [Containers](https://ziptwig.github.io/deploy/containers.md)
+- [Deploy ZipTwig](https://ziptwig.github.io/deploy/index.md)
+
+## HTTP API
+
+- [Domains API](https://ziptwig.github.io/api/domains.md)
+- [Health API](https://ziptwig.github.io/api/health.md)
+- [HTTP API reference](https://ziptwig.github.io/api/index.md)
+- [Short links API](https://ziptwig.github.io/api/links.md)
+- [Mercure API](https://ziptwig.github.io/api/mercure.md)
+- [Redirects and pixels API](https://ziptwig.github.io/api/redirects.md)
+- [Redirect rules API](https://ziptwig.github.io/api/rules.md)
+- [Tags API](https://ziptwig.github.io/api/tags.md)
+- [Visit reports API](https://ziptwig.github.io/api/visits.md)
+
+## CLI
+
+- [API keys CLI](https://ziptwig.github.io/cli/api-key.md)
+- [Console and global options CLI](https://ziptwig.github.io/cli/console.md)
+- [Database maintenance CLI](https://ziptwig.github.io/cli/db.md)
+- [Domains CLI](https://ziptwig.github.io/cli/domain.md)
+- [Environment inspection CLI](https://ziptwig.github.io/cli/env-var.md)
+- [CLI reference](https://ziptwig.github.io/cli/index.md)
+- [Integrations CLI](https://ziptwig.github.io/cli/integration.md)
+- [Short URLs CLI](https://ziptwig.github.io/cli/short-url.md)
+- [Tags CLI](https://ziptwig.github.io/cli/tag.md)
+- [Visits CLI](https://ziptwig.github.io/cli/visit.md)
+
+## API problems
+
+- [Domain not found](https://ziptwig.github.io/api/error/domain-not-found.md)
+- [Forbidden tag operation](https://ziptwig.github.io/api/error/forbidden-tag-operation.md)
+- [Forbidden](https://ziptwig.github.io/api/error/forbidden.md)
+- [API problem types](https://ziptwig.github.io/api/error/index.md)
+- [Internal Server Error](https://ziptwig.github.io/api/error/internal-server-error.md)
+- [Invalid API key](https://ziptwig.github.io/api/error/invalid-api-key.md)
+- [Invalid data](https://ziptwig.github.io/api/error/invalid-data.md)
+- [Cannot delete short URL](https://ziptwig.github.io/api/error/invalid-short-url-deletion.md)
+- [Malformed request body](https://ziptwig.github.io/api/error/malformed-request-body.md)
+- [Mercure integration not configured](https://ziptwig.github.io/api/error/mercure-not-configured.md)
+- [Invalid authorization](https://ziptwig.github.io/api/error/missing-authentication.md)
+- [Invalid custom slug](https://ziptwig.github.io/api/error/non-unique-slug.md)
+- [Not Found](https://ziptwig.github.io/api/error/not-found.md)
+- [Payload Too Large](https://ziptwig.github.io/api/error/payload-too-large.md)
+- [Short URL not found](https://ziptwig.github.io/api/error/short-url-not-found.md)
+- [Tag conflict](https://ziptwig.github.io/api/error/tag-conflict.md)
+- [Tag not found](https://ziptwig.github.io/api/error/tag-not-found.md)
+
+## Shlink 5.2.1 upstream contracts
+
+- [OpenAPI document](https://ziptwig.github.io/openapi.json): Check ZipTwig compatibility before generating a client.
+- [Command catalog](https://ziptwig.github.io/cli.json): Does not include ZipTwig's native operations.
+
+## Optional
+
+- [Project overview](https://ziptwig.github.io/index.md)
+- [Licenses](https://ziptwig.github.io/licenses.md)
+- [All pages in one file](https://ziptwig.github.io/llms-full.txt)
