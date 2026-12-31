@@ -3170,7 +3170,7 @@ Test your own client, permissions, routing and storage before moving traffic. A 
 
 # Getting started
 
-To run ZipTwig locally, use a Docker image, a release archive or a source checkout. If you don’t have access to any of these, you can still [browse the API](https://ziptwig.github.io/api/) and [download the contracts](https://ziptwig.github.io/guide/agents#read-the-documentation) without an account.
+Run ZipTwig locally with Docker or a [standalone binary](https://ziptwig.github.io/guide/getting-started#standalone-binary). You can also [browse the API](https://ziptwig.github.io/api/) and [download the contracts](https://ziptwig.github.io/guide/agents#read-the-documentation) without installing anything.
 
 The Docker image and the standalone binary both include the server and CLI. You don’t need Bun on the host.
 
@@ -3187,21 +3187,19 @@ export DEFAULT_ORIGIN=http://127.0.0.1:8787
 
 ### Docker
 
-Start Docker and [set the administrator key and origin](https://ziptwig.github.io/guide/getting-started#start-a-local-server) first. From the root of your ZipTwig checkout, build the image:
-
-```sh
-image=ziptwig:local
-docker build -t "$image" .
-```
-
-For Linux AMD64 or ARM64, you can pull a published image instead. Replace `v1.0.0` with the release tag you use:
+Start Docker and [set the administrator key and origin](https://ziptwig.github.io/guide/getting-started#start-a-local-server) first. For Linux AMD64 or ARM64, pull the pinned release image. No registry login or source checkout is needed.
 
 ```sh
 image=ghcr.io/ziptwig/ziptwig:v1.0.0
 docker pull "$image"
 ```
 
-Pin a version or digest for production. The `latest` tag moves with each stable release.
+If the release isn’t available yet or you’re testing local changes, build from the root of your ZipTwig checkout **instead of pulling**:
+
+```sh
+image=ziptwig:local
+docker build -t "$image" .
+```
 
 Start the server:
 
@@ -3210,7 +3208,7 @@ docker run -d --name ziptwig -p 127.0.0.1:8787:8080 \
   -e API_KEY -e DEFAULT_ORIGIN -v ziptwig-data:/var/lib/ziptwig "$image"
 ```
 
-The named volume keeps your links when you replace the container. Continue to [check the server](https://ziptwig.github.io/guide/getting-started#check-the-server).
+The named volume keeps your links when you replace the container. Continue to [check the server](https://ziptwig.github.io/guide/getting-started#check-the-server). For production, pin a version or digest. The `latest` tag moves with each stable release.
 
 ### Standalone binary
 
@@ -3225,14 +3223,7 @@ Run `uname -sm` and choose the matching archive:
 | macOS Apple silicon   | [ziptwig-darwin-arm64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-darwin-arm64.tar.gz) |
 | macOS Intel           | [ziptwig-darwin-amd64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-darwin-amd64.tar.gz) |
 
-Download one archive and [SHA256SUMS](https://github.com/ziptwig/ziptwig/releases/latest/download/SHA256SUMS) from the same release into an empty directory. For a private release, sign in with [GitHub CLI](https://cli.github.com/) using an account with read access. Set `archive` to the filename for your platform. This example uses Linux AMD64:
-
-```sh
-archive=ziptwig-linux-amd64.tar.gz
-gh release download -R ziptwig/ziptwig --pattern "$archive" --pattern SHA256SUMS
-```
-
-For publicly accessible assets, you can use `curl` instead:
+Download one archive and [SHA256SUMS](https://github.com/ziptwig/ziptwig/releases/latest/download/SHA256SUMS) from the same release into an empty directory. Set `archive` to the filename for your platform. This example uses Linux AMD64:
 
 ```sh
 base=https://github.com/ziptwig/ziptwig/releases/latest/download
