@@ -1,0 +1,26 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://ziptwig.github.io/api/#base-url",
+      "service-desc": [
+        {
+          "href": "https://ziptwig.github.io/openapi.json",
+          "type": "application/json",
+          "title": "Shlink 5.2.1 OpenAPI contract for self-hosted ZipTwig"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://ziptwig.github.io/api/",
+          "type": "text/html",
+          "title": "ZipTwig HTTP API"
+        },
+        {
+          "href": "https://ziptwig.github.io/guide/compatibility",
+          "type": "text/html",
+          "title": "Differences from Shlink"
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 - [Getting started](https://ziptwig.github.io/guide/getting-started.md): Run ZipTwig locally with SQLite, create a short URL and verify the redirect and visit count.
 - [Shlink compatibility](https://ziptwig.github.io/guide/compatibility.md): Check Shlink 5.2.1 client compatibility, tested operations and intentional differences before switching servers.
 - [Agent skills](https://ziptwig.github.io/.well-known/agent-skills/index.json): Download instructions and verify their SHA-256 digests.
+- [API catalog](https://ziptwig.github.io/.well-known/api-catalog): Find the OpenAPI contract and the base URL instructions for your own installation.
 
 ## Guides
 
