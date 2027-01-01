@@ -150,11 +150,11 @@ import{_ as s,o as a,c as e,a2 as p}from"./chunks/framework.B_YY48X6.js";const T
 <span class="line"><span>INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL</span></span>
 <span class="line"><span>DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING</span></span>
 <span class="line"><span>FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM</span></span>
-<span class="line"><span>OTHER DEALINGS IN THE FONT SOFTWARE.</span></span></code></pre></div><h3 id="ibm-plex-mono" tabindex="-1">IBM Plex Mono <a class="header-anchor" href="#ibm-plex-mono" aria-label="Permalink to &quot;IBM Plex Mono&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.</span></span>
+<span class="line"><span>OTHER DEALINGS IN THE FONT SOFTWARE.</span></span></code></pre></div><h3 id="ibm-plex-mono" tabindex="-1">IBM Plex Mono <a class="header-anchor" href="#ibm-plex-mono" aria-label="Permalink to &quot;IBM Plex Mono&quot;">​</a></h3><div class="language-text vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang">text</span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>This Font Software is licensed under the SIL Open Font License, Version 1.1.</span></span>
-<span class="line"><span>This license is copied below, and is also available with a FAQ at:</span></span>
-<span class="line"><span>http://scripts.sil.org/OFL</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>-----------------------------------------------------------</span></span>
@@ -170,7 +170,7 @@ import{_ as s,o as a,c as e,a2 as p}from"./chunks/framework.B_YY48X6.js";const T
 <span class="line"><span></span></span>
 <span class="line"><span>The OFL allows the licensed fonts to be used, studied, modified and</span></span>
 <span class="line"><span>redistributed freely as long as they are not sold by themselves. The</span></span>
-<span class="line"><span>fonts, including any derivative works, can be bundled, embedded,</span></span>
+<span class="line"><span>fonts, including any derivative works, can be bundled, embedded, </span></span>
 <span class="line"><span>redistributed and/or sold with any software provided that any reserved</span></span>
 <span class="line"><span>names are not used by derivative works. The fonts and derivatives,</span></span>
 <span class="line"><span>however, cannot be released under any other type of license. The</span></span>
@@ -284,4 +284,4 @@ import{_ as s,o as a,c as e,a2 as p}from"./chunks/framework.B_YY48X6.js";const T
 <span class="line"><span>AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER</span></span>
 <span class="line"><span>LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,</span></span>
 <span class="line"><span>OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE</span></span>
-<span class="line"><span>SOFTWARE.</span></span></code></pre></div>`,17)])])}const I=s(i,[["render",t]]);export{T as __pageData,I as default};
+<span class="line"><span>SOFTWARE.</span></span></code></pre></div>`,17)])])}const u=s(i,[["render",t]]);export{T as __pageData,u as default};
