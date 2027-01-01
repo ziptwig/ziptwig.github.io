@@ -3647,6 +3647,10 @@ Short links and tracking pixels are public. Keep management credentials out of p
 
 `API_KEY` is the environment administrator key. Use separate named keys in the `API_KEYS` runtime secret or [create database-managed keys](https://ziptwig.github.io/guide/security#manage-keys-in-the-database). Send keys in the `X-Api-Key` header. Prefer `POST /rest/v3/short-urls` to `GET /rest/v3/short-urls/shorten`, which takes the key in the `apiKey` query parameter and can expose it in logs.
 
+Use randomly generated tokens, never passwords or repeated characters. For `API_KEY`, `API_KEYS` and `api-key:initial`, generate each secret separately with `openssl rand -hex 32` or a password manager’s random generator. The length check alone cannot tell whether a key is hard to guess.
+
+ZipTwig stores SHA-256 fingerprints of database-managed tokens for indexed lookups and compatibility with imported Shlink keys. Anyone with a database copy can check guesses offline. If you chose a predictable token, create a random replacement, switch clients to it, verify access and revoke the old token. For author-scoped keys, check access to existing links before revoking the old key.
+
 To try an author-scoped key on the disposable local instance from [Getting started](https://ziptwig.github.io/guide/getting-started), configure a new writer. This example replaces `API_KEYS`; when adding a key to an existing deployment, preserve the other entries in its secret store.
 
 ```sh
