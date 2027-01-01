@@ -7,6 +7,7 @@
 - [Use an AI agent](https://ziptwig.github.io/guide/agents.md): Find machine-readable documentation, choose API or CLI access and install ZipTwig skills from a checkout.
 - [Getting started](https://ziptwig.github.io/guide/getting-started.md): Run ZipTwig locally with SQLite, create a short URL and verify the redirect and visit count.
 - [Shlink compatibility](https://ziptwig.github.io/guide/compatibility.md): Check Shlink 5.2.1 client compatibility, tested operations and intentional differences before switching servers.
+- [Agent skills](https://ziptwig.github.io/.well-known/agent-skills/index.json): Download instructions and verify their SHA-256 digests.
 
 ## Guides
 

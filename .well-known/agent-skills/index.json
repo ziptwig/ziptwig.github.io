@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "ziptwig-api",
+      "description": "Use the ZipTwig HTTP API when given a server URL and API key, working with Workers and D1, or acting within a scoped key. Covers short links, rules, tags, domains, visit reports and deletion, Mercure, and safe public redirect checks.",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/ziptwig-api/SKILL.md",
+      "digest": "sha256:f8935a57a681a098efaa3321b63022d188387f4159d7f6144de3d6402718958a"
+    },
+    {
+      "name": "ziptwig-cli",
+      "description": "Use the native ZipTwig CLI for short links, tags, domains, redirect rules, shell completion or caching public crawlable codes.",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/ziptwig-cli/SKILL.md",
+      "digest": "sha256:89c63315464410abcc1787b8a6c762755b0ea7d0cc0cce5601aab046dec93664"
+    },
+    {
+      "name": "ziptwig-import",
+      "description": "Use the ZipTwig CLI to import short URLs from Shlink, CSV, Bitly, YOURLS or Kutt, transfer Shlink visits and ownership, or recover from a partial import.",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/ziptwig-import/SKILL.md",
+      "digest": "sha256:4e3f57f6e0dd73448c16ad58608f1e4adcd91bd8e8d98602d14179e23b2efc31"
+    },
+    {
+      "name": "ziptwig-keys",
+      "description": "Use ZipTwig to bootstrap admin access, configure environment credentials, or list, generate, scope, rename, disable and delete managed API keys.",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/ziptwig-keys/SKILL.md",
+      "digest": "sha256:eeb0f832f7395aa4a7cb9c9db0ba9415a04848c18f00286e2d51be63ce2f063c"
+    },
+    {
+      "name": "ziptwig-server",
+      "description": "Install, configure, deploy, and troubleshoot ZipTwig servers. Use for native runtime flags, installer and env-var:read, database schema and readiness, tracking or ingress policy, and Docker, Podman, Cloudflare Workers, Lambda, or Vercel deployments.",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/ziptwig-server/SKILL.md",
+      "digest": "sha256:44dde2635ab7e7298c2f40166815e86c32d07da0d1fc4d6d563769dca12929b7"
+    },
+    {
+      "name": "ziptwig-visits",
+      "description": "Use ZipTwig for visit reports, CSV exports, retention, GeoLite backfills, Mercure, Redis or RabbitMQ live updates and Matomo transfers.",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/ziptwig-visits/SKILL.md",
+      "digest": "sha256:2e711836afcefe0e95765c89c9a6bef418fd3fe22f07aa4dab7a4ec525a5a89a"
+    }
+  ]
+}

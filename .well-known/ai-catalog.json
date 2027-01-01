@@ -1,0 +1,40 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "ZipTwig",
+    "documentationUrl": "https://ziptwig.github.io/guide/agents"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:ziptwig.github.io:docs",
+      "displayName": "ZipTwig documentation",
+      "type": "text/plain",
+      "url": "https://ziptwig.github.io/llms.txt",
+      "representativeQueries": [
+        "How do I host ZipTwig on my domain?",
+        "How do I migrate links from Shlink?"
+      ]
+    },
+    {
+      "identifier": "urn:air:ziptwig.github.io:skills",
+      "displayName": "ZipTwig agent skills",
+      "type": "application/json",
+      "url": "https://ziptwig.github.io/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "Which skill manages links over HTTP?",
+        "How can an agent run visit reports?"
+      ]
+    },
+    {
+      "identifier": "urn:air:ziptwig.github.io:shlink-openapi",
+      "displayName": "Shlink 5.2.1 OpenAPI reference",
+      "type": "application/json",
+      "url": "https://ziptwig.github.io/openapi.json",
+      "description": "Upstream contract for compatibility checks. Send requests to your own ZipTwig installation.",
+      "representativeQueries": [
+        "What fields can I set on a short link?",
+        "How do I configure redirect rules?"
+      ]
+    }
+  ]
+}
