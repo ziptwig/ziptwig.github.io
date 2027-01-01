@@ -34,7 +34,7 @@
       "description": "Install, configure, deploy, and troubleshoot ZipTwig servers. Use for native runtime flags, installer and env-var:read, database schema and readiness, tracking or ingress policy, and Docker, Podman, Cloudflare Workers, Lambda, or Vercel deployments.",
       "type": "skill-md",
       "url": "/.well-known/agent-skills/ziptwig-server/SKILL.md",
-      "digest": "sha256:44dde2635ab7e7298c2f40166815e86c32d07da0d1fc4d6d563769dca12929b7"
+      "digest": "sha256:36f9d563404c83742b64d7eb0ec173055ed74c5a4e1a02f753686b1054311cb1"
     },
     {
       "name": "ziptwig-visits",

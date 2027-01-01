@@ -2,7 +2,7 @@
 
 ZipTwig is a URL shortener you [host on your own server or Cloudflare Workers](https://ziptwig.github.io/deploy/). Change where a short link goes after you share it, and decide whether to record visits.
 
-[Run locally](https://ziptwig.github.io/guide/getting-started) · [ API reference](https://ziptwig.github.io/api/)
+[Try with Docker](https://ziptwig.github.io/guide/getting-started#docker) · [View on GitHub ](https://github.com/ziptwig/ziptwig)
 
 [![ZipTwig on Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1394476&theme=light)](https://www.producthunt.com/products/ziptwig?embed=true&utm%5Fsource=badge-featured&utm%5Fmedium=badge&utm%5Fcampaign=badge-ziptwig)
 
@@ -13,6 +13,32 @@ ZipTwig is a URL shortener you [host on your own server or Cloudflare Workers](h
 - trek.test**/map**
 
 [Use your own domain ](https://ziptwig.github.io/guide/links#use-a-custom-domain)
+
+## Run ZipTwig locally
+
+Start Docker and run each step in the same Bash or Zsh session. You don’t need a registry login or a copy of the source.
+
+Once the server is running, create a short link, check its destination and see the first visit in the report.
+
+[Check the server and create a link ](https://ziptwig.github.io/guide/getting-started#check-the-server)
+
+**1\. Generate a local administrator key and set the address.**
+
+```sh
+export API_KEY="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
+export DEFAULT_ORIGIN=http://127.0.0.1:8787
+```
+
+**2\. Start the server with SQLite.**
+
+```sh
+image=ghcr.io/ziptwig/ziptwig:v1.0.1
+docker run -d --name ziptwig \
+  -p 127.0.0.1:8787:8080 \
+  -e API_KEY -e DEFAULT_ORIGIN \
+  -v ziptwig-data:/var/lib/ziptwig \
+  "$image"
+```
 
 ## Keep redirects fast with tracking on
 

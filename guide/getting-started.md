@@ -1,90 +1,36 @@
 # Getting started
 
-Run ZipTwig locally with Docker or a [standalone binary](https://ziptwig.github.io/guide/getting-started#standalone-binary). You can also [browse the API](https://ziptwig.github.io/api/) and [download the contracts](https://ziptwig.github.io/guide/agents#read-the-documentation) without installing anything.
-
-The Docker image and the standalone binary both include the server and CLI. You don’t need Bun on the host.
-
-Use one Bash or Zsh session with [curl 7.82 or newer](https://curl.se/docs/manpage.html#--json). The examples create a local SQLite database. If you already have a test server, set `DEFAULT_ORIGIN` and `API_KEY` for that installation and [skip to link creation](https://ziptwig.github.io/guide/getting-started#create-a-short-link). The examples assume the default settings and no URL path prefix.
+Run the server and CLI with Docker or a [standalone binary](https://ziptwig.github.io/guide/getting-started#standalone-binary). Both use SQLite by default. You don’t need Bun on the host.
 
 ## Start a local server
 
-Generate a private administrator key for this installation. Keep it across restarts. Don’t use a shell with production database settings.
+Already running ZipTwig? Set `DEFAULT_ORIGIN` and `API_KEY` in your shell and [create a short link](https://ziptwig.github.io/guide/getting-started#create-a-short-link). These examples assume the default settings and no URL path prefix.
+
+### Docker
+
+Start Docker and run each step in the same Bash or Zsh session with [curl 7.82 or newer](https://curl.se/docs/manpage.html#--json). No registry login or [source checkout](https://github.com/ziptwig/ziptwig) needed.
+
+**1\. Generate a local administrator key and set the address.**
 
 ```sh
 export API_KEY="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
 export DEFAULT_ORIGIN=http://127.0.0.1:8787
 ```
 
-### Docker
-
-Start Docker and [set the administrator key and origin](https://ziptwig.github.io/guide/getting-started#start-a-local-server) first. For Linux AMD64 or ARM64, pull the pinned release image. No registry login or source checkout is needed.
+**2\. Start the server with SQLite.**
 
 ```sh
-image=ghcr.io/ziptwig/ziptwig:v1.0.0
-docker pull "$image"
+image=ghcr.io/ziptwig/ziptwig:v1.0.1
+docker run -d --name ziptwig \
+  -p 127.0.0.1:8787:8080 \
+  -e API_KEY -e DEFAULT_ORIGIN \
+  -v ziptwig-data:/var/lib/ziptwig \
+  "$image"
 ```
 
-If the release isn’t available yet or you’re testing local changes, build from the root of your ZipTwig checkout **instead of pulling**:
+The public image runs on Linux AMD64 and ARM64\. The server listens on your machine’s loopback address. Docker keeps your links in the `ziptwig-data` volume. If you already ran these steps, [restart the container](https://ziptwig.github.io/guide/getting-started#stop-or-restart) instead of generating another key.
 
-```sh
-image=ziptwig:local
-docker build -t "$image" .
-```
-
-Start the server:
-
-```sh
-docker run -d --name ziptwig -p 127.0.0.1:8787:8080 \
-  -e API_KEY -e DEFAULT_ORIGIN -v ziptwig-data:/var/lib/ziptwig "$image"
-```
-
-The named volume keeps your links when you replace the container. Continue to [check the server](https://ziptwig.github.io/guide/getting-started#check-the-server). For production, pin a version or digest. The `latest` tag moves with each stable release.
-
-### Standalone binary
-
-Choose an archive from [GitHub Releases](https://github.com/ziptwig/ziptwig/releases). If you don’t have access to a release, [build the Docker image](https://ziptwig.github.io/guide/getting-started#docker) from a checkout.
-
-Run `uname -sm` and choose the matching archive:
-
-| System                | Archive                                                                                                                |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Linux x86\_64 (glibc) | [ziptwig-linux-amd64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-linux-amd64.tar.gz)   |
-| Linux aarch64 (glibc) | [ziptwig-linux-arm64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-linux-arm64.tar.gz)   |
-| macOS Apple silicon   | [ziptwig-darwin-arm64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-darwin-arm64.tar.gz) |
-| macOS Intel           | [ziptwig-darwin-amd64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-darwin-amd64.tar.gz) |
-
-Download one archive and [SHA256SUMS](https://github.com/ziptwig/ziptwig/releases/latest/download/SHA256SUMS) from the same release into an empty directory. Set `archive` to the filename for your platform. This example uses Linux AMD64:
-
-```sh
-base=https://github.com/ziptwig/ziptwig/releases/latest/download
-archive=ziptwig-linux-amd64.tar.gz
-curl -fLO "$base/$archive" && curl -fLO "$base/SHA256SUMS"
-```
-
-Verify the archive before extracting it:
-
-```sh
-if command -v sha256sum >/dev/null; then
-  sha256sum --check --ignore-missing SHA256SUMS
-else
-  grep -F "  $archive" SHA256SUMS | shasum -a 256 -c -
-fi
-```
-
-Continue only if your archive shows `OK`. Mac builds aren’t notarized. If local policy requires notarization, use Docker.
-
-```sh
-tar -xzf "$archive"
-```
-
-Start the server:
-
-```sh
-./ziptwig --default-origin "$DEFAULT_ORIGIN" &
-ziptwig_pid=$!
-```
-
-The server creates `.local/ziptwig.sqlite` in the current directory. It reads exported settings, not `.env`.
+To try local changes instead, [build from source](https://ziptwig.github.io/deploy/#build-from-source) and use `image=ziptwig:local` in step 2.
 
 ## Check the server
 
@@ -181,5 +127,56 @@ ziptwig_pid=$!
 ```
 
 The first command stops the server without deleting your data. Run the remaining commands to restart. For a permanent installation, store the key in a secret manager, [choose a deployment](https://ziptwig.github.io/deploy/) and [secure the public endpoint](https://ziptwig.github.io/guide/security).
+
+## Standalone binary
+
+Choose an archive from [GitHub Releases](https://github.com/ziptwig/ziptwig/releases). Use Bash or Zsh with curl 7.82 or newer and no production database settings.
+
+Run `uname -sm` and choose the matching archive:
+
+| System                | Archive                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Linux x86\_64 (glibc) | [ziptwig-linux-amd64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-linux-amd64.tar.gz)   |
+| Linux aarch64 (glibc) | [ziptwig-linux-arm64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-linux-arm64.tar.gz)   |
+| macOS Apple silicon   | [ziptwig-darwin-arm64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-darwin-arm64.tar.gz) |
+| macOS Intel           | [ziptwig-darwin-amd64.tar.gz](https://github.com/ziptwig/ziptwig/releases/latest/download/ziptwig-darwin-amd64.tar.gz) |
+
+Download one archive and [SHA256SUMS](https://github.com/ziptwig/ziptwig/releases/latest/download/SHA256SUMS) from the same release into an empty directory. Set `archive` to the filename for your platform. This example uses Linux AMD64:
+
+```sh
+base=https://github.com/ziptwig/ziptwig/releases/latest/download
+archive=ziptwig-linux-amd64.tar.gz
+curl -fLO "$base/$archive"
+curl -fLO "$base/SHA256SUMS"
+```
+
+Verify the archive before extracting it:
+
+```sh
+if command -v sha256sum >/dev/null; then
+  sha256sum --check --ignore-missing SHA256SUMS
+else
+  grep -F "  $archive" SHA256SUMS | shasum -a 256 -c -
+fi
+```
+
+Continue only if your archive shows `OK`. Mac builds aren’t notarized. If local policy requires notarization, use Docker.
+
+```sh
+tar -xzf "$archive"
+```
+
+Generate a private administrator key and start the server. Keep the key across restarts.
+
+```sh
+export API_KEY="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
+export DEFAULT_ORIGIN=http://127.0.0.1:8787
+./ziptwig --default-origin "$DEFAULT_ORIGIN" &
+ziptwig_pid=$!
+```
+
+The server creates `.local/ziptwig.sqlite` in the current directory. It reads exported settings, not `.env`.
+
+Continue with [Check the server](https://ziptwig.github.io/guide/getting-started#check-the-server) in the same shell.
 
 [Source](https://ziptwig.github.io/guide/getting-started)
