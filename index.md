@@ -4,6 +4,8 @@ ZipTwig is a URL shortener you [host on your own server or Cloudflare Workers](h
 
 [Run locally](https://ziptwig.github.io/guide/getting-started) · [ API reference](https://ziptwig.github.io/api/)
 
+[![ZipTwig on Product Hunt](https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1394476&theme=light)](https://www.producthunt.com/products/ziptwig?embed=true&utm%5Fsource=badge-featured&utm%5Fmedium=badge&utm%5Fcampaign=badge-ziptwig)
+
 ##  Example links with ZipTwig
 
 - sip.test**/menu**
